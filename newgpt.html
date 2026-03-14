@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Planner AI</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5fff8;
+color:#333;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:white;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#00b894;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li{
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+nav ul li:hover{
+color:#00b894;
+}
+
+/* ================= PAGES ================= */
+
+.page{
+display:none;
+padding:80px 10%;
+min-height:90vh;
+}
+
+.active{
+display:block;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+text-align:center;
+padding:120px 20px;
+border-radius:20px;
+
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1490645935967-10de6ba17061");
+
+background-size:cover;
+color:white;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+background:linear-gradient(135deg,#00b894,#55efc4);
+border:none;
+color:white;
+padding:12px 28px;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+/* ================= FORM ================= */
+
+form{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+margin-top:30px;
+}
+
+input,textarea{
+padding:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#00b894;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+nav ul{
+gap:12px;
+font-size:14px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">DietPlanner AI</div>
+
+<ul>
+<li onclick="showPage('home')">Home</li>
+<li onclick="showPage('about')">About</li>
+<li onclick="showPage('features')">Features</li>
+<li onclick="showPage('login')">Login</li>
+<li onclick="showPage('dashboard')">Dashboard</li>
+<li onclick="showPage('contact')">Contact</li>
+</ul>
+
+</nav>
+
+<!-- ================= HOME PAGE ================= -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<h1>Smart Diet Planner AI</h1>
+
+<p>Personalized nutrition powered by artificial intelligence</p>
+
+<button class="btn" onclick="showPage('login')">
+Get Started
+</button>
+
+</div>
+
+<h2 style="text-align:center;margin-top:60px;">Why Choose Us</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Powered Diet</h3>
+<p>Generate personalized meal plans using smart AI algorithms.</p>
+</div>
+
+<div class="card">
+<h3>Health Tracking</h3>
+<p>Track calories, weight, and nutrition progress.</p>
+</div>
+
+<div class="card">
+<h3>Freemium Model</h3>
+<p>Free basic plans with premium AI nutrition plans.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= ABOUT PAGE ================= -->
+
+<section id="about" class="page">
+
+<h1>About Diet Planner AI</h1>
+
+<p style="margin-top:20px;max-width:700px">
+
+Diet Planner AI is a modern health platform designed to help people achieve their fitness goals through personalized diet recommendations. Our system analyzes user data such as age, weight, and fitness goals to generate optimized diet plans.
+
+We follow a **freemium SaaS model** where users can access basic features for free while unlocking advanced AI-powered nutrition planning through premium plans.
+
+</p>
+
+</section>
+
+<!-- ================= FEATURES PAGE ================= -->
+
+<section id="features" class="page">
+
+<h1>Platform Features</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Meal Planning</h3>
+<p>Automatic diet generation based on your health data.</p>
+</div>
+
+<div class="card">
+<h3>Disease Specific Diet</h3>
+<p>Special plans for diabetes, BP, and heart health.</p>
+</div>
+
+<div class="card">
+<h3>Weight Goals</h3>
+<p>Plans designed for weight loss or muscle gain.</p>
+</div>
+
+<div class="card">
+<h3>Nutrition Tracking</h3>
+<p>Monitor your calorie intake and health progress.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="login" class="page">
+
+<h1 style="text-align:center;">Login / Signup</h1>
+
+<form onsubmit="return loginUser()">
+
+<input id="email" type="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button class="btn">Login</button>
+
+</form>
+
+</section>
+
+<!-- ================= DASHBOARD PAGE ================= -->
+
+<section id="dashboard" class="page">
+
+<h1>User Dashboard</h1>
+
+<div class="dashboard">
+
+<div class="card">
+<h3>Daily Calories</h3>
+<p>1800 kcal</p>
+</div>
+
+<div class="card">
+<h3>Weight Goal</h3>
+<p>Lose 5 kg</p>
+</div>
+
+<div class="card">
+<h3>Today's Diet</h3>
+<p>Balanced Protein Diet</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= CONTACT PAGE ================= -->
+
+<section id="contact" class="page">
+
+<h1>Contact Us</h1>
+
+<form onsubmit="return sendMessage()">
+
+<input type="text" placeholder="Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<textarea rows="4" placeholder="Message"></textarea>
+
+<button class="btn">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<p>© 2026 Diet Planner AI</p>
+
+</footer>
+
+<script>
+
+/* ================= PAGE NAVIGATION ================= */
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page");
+
+pages.forEach(p=>{
+p.classList.remove("active");
+});
+
+document.getElementById(page).classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* ================= LOGIN VALIDATION ================= */
+
+function loginUser(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+if(email=="" || password==""){
+alert("Please enter email and password");
+return false;
+}
+
+alert("Login successful");
+
+showPage("dashboard");
+
+return false;
+
+}
+
+/* ================= CONTACT FORM ================= */
+
+function sendMessage(){
+
+alert("Message sent successfully!");
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>

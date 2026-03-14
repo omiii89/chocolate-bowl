@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart AI Diet Planner</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4fff7;
+color:#333;
+}
+
+.section{
+display:none;
+padding:80px 10%;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 10%;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#2ecc71;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav li{
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+nav li:hover{
+color:#2ecc71;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+text-align:center;
+color:white;
+padding:150px 20px;
+
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1490645935967-10de6ba17061");
+
+background-size:cover;
+background-position:center;
+border-radius:20px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:20px;
+margin-bottom:30px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+background:#2ecc71;
+color:white;
+padding:12px 28px;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#27ae60;
+transform:scale(1.05);
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+padding:30px;
+border-radius:15px;
+
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(10px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+/* ================= PRICING ================= */
+
+.price{
+font-size:32px;
+margin:15px 0;
+color:#2ecc71;
+font-weight:bold;
+}
+
+/* ================= FORM ================= */
+
+form{
+max-width:500px;
+margin:auto;
+margin-top:30px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,select,textarea{
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:15px;
+}
+
+/* ================= TESTIMONIAL ================= */
+
+.testimonial{
+font-style:italic;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#2ecc71;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+nav ul{
+gap:15px;
+font-size:14px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+<div class="logo">DietPlanner</div>
+
+<ul>
+<li onclick="showPage('home')">Home</li>
+<li onclick="showPage('features')">Features</li>
+<li onclick="showPage('pricing')">Pricing</li>
+<li onclick="showPage('planner')">Planner</li>
+<li onclick="showPage('about')">About</li>
+<li onclick="showPage('contact')">Contact</li>
+</ul>
+
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="section active">
+
+<div class="hero">
+
+<h1>Smart AI Diet Planner</h1>
+
+<p>Personalized nutrition plans powered by smart technology</p>
+
+<button class="btn" onclick="showPage('planner')">
+Create Diet Plan
+</button>
+
+</div>
+
+<h2 style="text-align:center;margin-top:60px;">User Testimonials</h2>
+
+<div class="cards">
+
+<div class="card testimonial">
+"Lost 8kg in 2 months using this planner."
+<br><br>
+<b>— Rahul</b>
+</div>
+
+<div class="card testimonial">
+"Simple, smart and very helpful."
+<br><br>
+<b>— Sneha</b>
+</div>
+
+<div class="card testimonial">
+"Perfect tool for beginners."
+<br><br>
+<b>— Arjun</b>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features" class="section">
+
+<h1>Powerful Features</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>AI Personalized Diet</h3>
+<p>Smart algorithms create diet plans tailored to your body.</p>
+</div>
+
+<div class="card">
+<h3>Disease Based Diet</h3>
+<p>Special diet plans for diabetes, BP and heart health.</p>
+</div>
+
+<div class="card">
+<h3>Weight Loss / Gain</h3>
+<p>Achieve your weight goals with structured meal plans.</p>
+</div>
+
+<div class="card">
+<h3>Progress Tracking</h3>
+<p>Track calories, weight and fitness improvements.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PRICING ================= -->
+
+<section id="pricing" class="section">
+
+<h1>Freemium Pricing</h1>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Free Plan</h3>
+
+<p class="price">₹0</p>
+
+<p>Basic diet suggestions</p>
+<p>Limited meal plans</p>
+<p>Fitness tips</p>
+
+<br>
+
+<button class="btn" onclick="alert('Free Plan Activated')">
+Start Free
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Premium</h3>
+
+<p class="price">₹199/mo</p>
+
+<p>AI diet plans</p>
+<p>Disease specific plans</p>
+<p>Advanced tracking</p>
+
+<br>
+
+<button class="btn" onclick="alert('Premium Coming Soon')">
+Upgrade
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= PLANNER ================= -->
+
+<section id="planner" class="section">
+
+<h1>Create Your Diet Plan</h1>
+
+<form onsubmit="return generatePlan()">
+
+<input id="name" placeholder="Name">
+
+<input id="age" type="number" placeholder="Age">
+
+<input id="weight" type="number" placeholder="Weight (kg)">
+
+<select id="goal">
+<option value="">Select Goal</option>
+<option>Weight Loss</option>
+<option>Weight Gain</option>
+<option>Fitness</option>
+</select>
+
+<button class="btn">Generate Plan</button>
+
+</form>
+
+<p id="result" style="text-align:center;margin-top:20px;font-weight:bold;"></p>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="section">
+
+<h1>About Smart Diet Planner</h1>
+
+<p style="margin-top:20px;max-width:700px">
+
+Smart AI Diet Planner is a modern nutrition platform designed to help users achieve their health goals with personalized diet recommendations.  
+Our **freemium model** allows everyone to access basic diet suggestions for free while offering advanced AI-powered nutrition plans in the premium version.
+
+</p>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="section">
+
+<h1>Contact Us</h1>
+
+<form onsubmit="return sendMessage()">
+
+<input placeholder="Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<textarea rows="4" placeholder="Message"></textarea>
+
+<button class="btn">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<p>© 2026 Smart AI Diet Planner</p>
+
+<p>
+Instagram | Twitter | Facebook
+</p>
+
+</footer>
+
+<script>
+
+/* PAGE SWITCHING */
+
+function showPage(page){
+
+let sections=document.querySelectorAll(".section");
+
+sections.forEach(s=>s.classList.remove("active"));
+
+document.getElementById(page).classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+/* DIET PLAN FORM */
+
+function generatePlan(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let weight=document.getElementById("weight").value;
+let goal=document.getElementById("goal").value;
+
+if(name=="" || age=="" || weight=="" || goal==""){
+alert("Please fill all fields");
+return false;
+}
+
+document.getElementById("result").innerHTML =
+"Hello "+name+"! Your "+goal+" diet plan will be generated soon.";
+
+return false;
+
+}
+
+/* CONTACT */
+
+function sendMessage(){
+
+alert("Message sent successfully!");
+
+return false;
+
+}
+
+</script>
+
+</body>
+</html>
